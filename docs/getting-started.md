@@ -1,4 +1,4 @@
----
+--https://github.com/alirezarezvani/claude-skills.git-
 title: Install Agent Skills — Codex, Gemini CLI, OpenClaw Setup
 description: "How to install 338 Claude Code skills and agent plugins for 13 AI coding tools. Step-by-step setup for Claude Code, OpenAI Codex, Gemini CLI, Hermes Agent, Mistral Vibe, OpenClaw, Cursor, Aider, Windsurf, and more. v2.8.2 adds productivity/handoff (Matt Pocock-inspired). v2.8.1 upgraded the engineering role-skills. v2.8.0 added business-operations + commercial domains."
 ---
