@@ -1381,6 +1381,24 @@
         "grill-with-docs"
       ],
       "category": "research-ops"
+    },
+    {
+      "name": "shopify-mcp-skills",
+      "source": "./ecommerce/shopify-mcp-skills",
+      "description": "Skills for operating a Shopify store through the shopify-mcp server: setup and verification, read-only catalog audits, product and collection SEO rewrites with before/after approval, and blog/article/page publishing.",
+      "version": "2.9.0",
+      "author": {
+        "name": "Alireza Rezvani"
+      },
+      "keywords": [
+        "shopify",
+        "mcp",
+        "ecommerce",
+        "seo",
+        "catalog-audit",
+        "content-publishing"
+      ],
+      "category": "ecommerce"
     }
   ]
 }
