@@ -1381,6 +1381,24 @@
         "grill-with-docs"
       ],
       "category": "research-ops"
+    },
+    {
+      "name": "closed-loop-ops",
+      "source": "./engineering/closed-loop-ops",
+      "description": "Verify-before-done operations skills: deploy-verify (merged != live), risky-diff-review (verdict pinned to the head sha), ledger-close (period close with reconciliation and markers) and refund-triage (rule-gated refund recommendations). 4 stdlib tools, cs-closed-loop-ops agent, /cs:closed-loop command.",
+      "version": "2.9.0",
+      "author": {
+        "name": "Alireza Rezvani"
+      },
+      "keywords": [
+        "deploy-verification",
+        "code-review",
+        "ledger-close",
+        "reconciliation",
+        "refund",
+        "verify-before-done"
+      ],
+      "category": "engineering"
     }
   ]
 }

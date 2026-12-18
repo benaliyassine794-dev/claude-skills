@@ -1,0 +1,18 @@
+{
+  "name": "closed-loop-ops",
+  "description": "Verify-before-done operations skills: deploy-verify (merged != live), risky-diff-review (verdict pinned to the head sha), ledger-close (period close with reconciliation and markers) and refund-triage (rule-gated refund recommendations). 4 stdlib Python tools, 4 references, cs-closed-loop-ops agent and /cs:closed-loop command. Recommendations only; named humans execute and sign off.",
+  "version": "2.9.0",
+  "author": {
+    "name": "Alireza Rezvani",
+    "url": "https://alirezarezvani.com"
+  },
+  "homepage": "https://github.com/alirezarezvani/claude-skills/tree/main/engineering/closed-loop-ops",
+  "repository": "https://github.com/alirezarezvani/claude-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/deploy-verify",
+    "./skills/risky-diff-review",
+    "./skills/ledger-close",
+    "./skills/refund-triage"
+  ]
+}
