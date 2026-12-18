@@ -1,0 +1,22 @@
+{
+  "name": "shopify-mcp-skills",
+  "description": "Skills for operating a Shopify store through the shopify-mcp server: connection setup and verification, read-only catalog audits, product and collection SEO rewrites with before/after approval, and blog/article/page publishing. Every write is previewed and confirmed first. Use when the user says 'connect Shopify', 'audit my Shopify catalog', 'optimize product SEO', 'publish a blog post to Shopify', or 'update my store pages'.",
+  "version": "2.9.0",
+  "author": {
+    "name": "Alireza Rezvani",
+    "url": "https://alirezarezvani.com"
+  },
+  "homepage": "https://github.com/alirezarezvani/claude-skills/tree/main/ecommerce/shopify-mcp-skills",
+  "repository": "https://github.com/alirezarezvani/claude-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/shopify-mcp-setup",
+    "./skills/shopify-catalog-audit",
+    "./skills/shopify-product-seo",
+    "./skills/shopify-content-publisher"
+  ],
+  "source": {
+    "build_pattern": "Tool-driven skills written against the tool surface of luckyfarnon/Shopify-MCP (shopify-mcp). Instructions only; no scripts.",
+    "distinct_from": "marketing-skill/skills/seo-audit audits a site generically; these skills act on a connected Shopify store through MCP tools."
+  }
+}
