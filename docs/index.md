@@ -1,6 +1,6 @@
 ---
-title: 338 Agent Skills for Codex, Gemini CLI & OpenClaw
-description: "338 production-ready Claude Code skills and agent plugins across 16 domains for 13 AI coding tools — v2.9.0 adds the research-ops domain (enterprise Research Operations: clinical-research + research-finance + market-research + product-research) with per-skill onboarding, customization, and an opt-in autoresearch bridge; v2.8.x added business-operations + commercial domains, productivity/handoff + andreessen; v2.7.3 added AEO (Answer Engine Optimization for ChatGPT / Perplexity / Claude / Gemini / Mistral citation) + security-guidance PreToolUse hook. Engineering, product, marketing, compliance, research, and finance agent skills for Claude Code, OpenAI Codex, Gemini CLI, Hermes Agent, Mistral Vibe, Cursor, and OpenClaw."
+title: 404 Agent Skills for Codex, Gemini CLI & OpenClaw
+description: "404 production-ready Claude Code skills and agent plugins across 17 domains for 13 AI coding tools — v2.9.0 adds the research-ops domain (enterprise Research Operations: clinical-research + research-finance + market-research + product-research) with per-skill onboarding, customization, and an opt-in autoresearch bridge; v2.8.x added business-operations + commercial domains, productivity/handoff + andreessen; v2.7.3 added AEO (Answer Engine Optimization for ChatGPT / Perplexity / Claude / Gemini / Mistral citation) + security-guidance PreToolUse hook. Engineering, product, marketing, compliance, research, and finance agent skills for Claude Code, OpenAI Codex, Gemini CLI, Hermes Agent, Mistral Vibe, Cursor, and OpenClaw."
 hide:
   - toc
   - edit
@@ -14,7 +14,7 @@ hide:
 
 # Agent Skills
 
-338 production-ready skills across 16 domains, 51+ cs-* agents (incl. founder-mode C-suite, the v2.9.0 research-ops orchestrator, Matt Pocock productivity quartet, v2.8.0 business-operations + commercial, and v2.7.3 cs-aeo), 7 personas, and an orchestration protocol for AI coding tools.
+404 production-ready skills across 17 domains, 51+ cs-* agents (incl. founder-mode C-suite, the v2.9.0 research-ops orchestrator, Matt Pocock productivity quartet, v2.8.0 business-operations + commercial, and v2.7.3 cs-aeo), 7 personas, and an orchestration protocol for AI coding tools.
 { .hero-subtitle }
 
 [Get Started](getting-started.md){ .md-button .md-button--primary }
@@ -49,11 +49,11 @@ hide:
 
 <div class="grid cards" markdown>
 
--   :material-toolbox:{ .lg .middle } **338 Skills**
+-   :material-toolbox:{ .lg .middle } **404 Skills**
 
     ---
 
-    Production-ready instruction packages with structured workflows, 533 Python automation tools, and 676 reference docs across 16 domains. v2.9.0 adds the research-ops domain — enterprise Research Operations (clinical-research, research-finance, market-research, product-research) with per-skill onboarding, a customization config every tool reads, and an opt-in autoresearch bridge. v2.8.0 added business-operations + commercial; v2.7.3 added AEO + security-guidance PreToolUse hook.
+    Production-ready instruction packages with structured workflows, 533 Python automation tools, and 676 reference docs across 17 domains. v2.9.0 adds the research-ops domain — enterprise Research Operations (clinical-research, research-finance, market-research, product-research) with per-skill onboarding, a customization config every tool reads, and an opt-in autoresearch bridge. v2.8.0 added business-operations + commercial; v2.7.3 added AEO + security-guidance PreToolUse hook.
 
     [:octicons-arrow-right-24: Browse skills](skills/index.md)
 

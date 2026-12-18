@@ -5,6 +5,17 @@ All notable changes to the Claude Skills Library will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — wondelai: 66 Wondel.ai skills as a new domain
+
+### Added — `wondelai/` top-level domain
+
+- New `wondelai/` plugin (`wondelai-skills`) importing all 66 skills from [wondelai/skills](https://github.com/wondelai/skills) (MIT, © 2025 Wondel.ai sp. z o.o.): 52 book-derived frameworks (UX, CRO/marketing, product strategy, sales, code craftsmanship, systems architecture) and 14 guided-journey metaskills. `SKILL.md` and `references/` are copied verbatim; upstream's generated `plugins/` and IDE-sync trees are omitted.
+- `plugin.json` carries an `attribution` block crediting upstream; upstream `LICENSE` preserved in `wondelai/LICENSE`.
+- Marketplace entry added to `.claude-plugin/marketplace.json`.
+- Doc counts updated: 338 → 404 skills, 16 → 17 domains, 64 marketplace plugins (README, CLAUDE.md, docs/index.md).
+
+---
+
 ## [Unreleased] — code-reviewer: C-specific smell detector + fixtures
 
 ### Added — language-specific smell pack for C (this PR)
