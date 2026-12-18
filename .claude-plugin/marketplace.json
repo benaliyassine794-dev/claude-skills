@@ -1381,6 +1381,18 @@
         "grill-with-docs"
       ],
       "category": "research-ops"
+    },
+    {
+      "name": "wondelai-skills",
+      "source": "./wondelai",
+      "description": "66 Wondel.ai agent skills (MIT, ported from wondelai/skills): 52 book-derived frameworks for UX, marketing/CRO, product strategy, sales, code craftsmanship and systems architecture, plus 14 guided-journey metaskills.",
+      "version": "2.9.0",
+      "author": {
+        "name": "Wondel.ai",
+        "url": "https://wondel.ai"
+      },
+      "category": "productivity",
+      "license": "MIT"
     }
   ]
 }
