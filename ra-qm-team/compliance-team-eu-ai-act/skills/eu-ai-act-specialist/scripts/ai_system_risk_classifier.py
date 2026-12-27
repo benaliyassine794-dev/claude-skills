@@ -30,6 +30,14 @@ Input schema (JSON):
   ]
 }
 
+Note on `article_5_practice`: this flag is the caller's legal pre-determination
+that a listed Article 5 practice applies IN ITS PROHIBITED CONTEXT — the
+classifier trusts it and does not re-derive it from the other fields. Context
+matters: emotion recognition is prohibited under Article 5(1)(f) ONLY in
+workplace and education settings (narrow safety/medical exceptions aside);
+the same system in e.g. a retail setting is NOT prohibited — it is subject to
+Article 50(3) transparency and possibly Annex III §1 (biometrics) high-risk rules.
+
 Usage:
     python ai_system_risk_classifier.py                       # uses embedded 5-system sample
     python ai_system_risk_classifier.py path/to/systems.json
@@ -45,9 +53,15 @@ from typing import Any, Dict, List, Optional
 SAMPLE: Dict[str, Any] = {
     "systems": [
         {
-            "name": "Emotion recognition in retail store CCTV",
-            "intended_purpose": "Detect emotions of shoppers to optimize layout",
-            "users": "store_managers",
+            # Article 5(1)(f) prohibits emotion recognition ONLY in WORKPLACE and
+            # EDUCATION settings (with narrow safety/medical exceptions). The same
+            # system aimed at RETAIL shoppers is NOT prohibited — it falls under
+            # Article 50(3) transparency (limited-risk) and may be high-risk under
+            # Annex III §1 (biometrics). This sample uses a genuine workplace
+            # context so the prohibited tag is correct.
+            "name": "Emotion recognition of employees in workplace CCTV",
+            "intended_purpose": "Monitor employees' emotional state to score engagement",
+            "users": "hr_managers",
             "data_processes_natural_persons": True,
             "annex_iii_category": None,
             "performs_profiling": False,
@@ -128,7 +142,14 @@ ARTICLE_5_PRACTICES = {
     "emotion_recognition_in_workplace_or_education": "Article 5(1)(f) — Emotion recognition in workplace and educational institutions",
     "biometric_categorisation_sensitive": "Article 5(1)(g) — Biometric categorisation by sensitive attributes",
     "real_time_remote_biometric_id_public_law_enforcement": "Article 5(1)(h) — Real-time remote biometric ID in publicly accessible spaces for law enforcement",
+    # Added by Regulation (EU) 2026/1744; apply from 2 Dec 2026. Article 5(1a):
+    # a provider is caught when the generation is the intended purpose or a
+    # reasonably foreseeable, reproducible outcome without adequate safeguards.
+    "non_consensual_intimate_imagery": "Article 5(1)(ba) — Generating realistic intimate imagery of an identifiable person without explicit consent (from 2 Dec 2026)",
+    "child_sexual_abuse_material": "Article 5(1)(bb) — Generating child sexual abuse material per Directive 2011/93/EU (from 2 Dec 2026)",
 }
+
+NEW_ARTICLE_5_PRACTICES = {"non_consensual_intimate_imagery", "child_sexual_abuse_material"}
 
 # Annex III high-risk categories (the 8 — Article 6(2))
 ANNEX_III_CATEGORIES = {
@@ -161,7 +182,11 @@ def classify(system: Dict[str, Any]) -> Dict[str, Any]:
             "name": name,
             "tier": "prohibited",
             "primary_citation": ARTICLE_5_PRACTICES[article_5],
-            "rationale": "Listed Article 5 practice. Cannot be placed on EU market or used (penalty up to EUR 35M / 7% turnover).",
+            "rationale": ("Listed Article 5 practice added by Regulation (EU) 2026/1744. Prohibited from 2026-12-02: "
+                          "withdraw it or put adequate safeguards in place (Article 5(1a)) before then (penalty up to EUR 35M / 7% turnover)."
+                          if article_5 in NEW_ARTICLE_5_PRACTICES else
+                          "Listed Article 5 practice. Cannot be placed on EU market or used (penalty up to EUR 35M / 7% turnover)."),
+            "applies_from": "2026-12-02" if article_5 in NEW_ARTICLE_5_PRACTICES else "2025-02-02",
             "is_gpai": is_gpai,
             "gpai_systemic_risk": False,
         }

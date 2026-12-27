@@ -1,11 +1,12 @@
 ---
+disable-model-invocation: true
 name: "cs-dossier"
-description: "/cs:dossier <entity> — Decision-grade entity research with mandatory hypothesis-testing. 6-Q grill-me intake (Q4 hypothesis MANDATORY) → ≥30% disconfirming search budget → 9-section .docx with verdict (SUPPORTED/PARTIALLY/DISPROVEN/INCONCLUSIVE) + 3-5 finding-tied conversation hooks."
+description: "/cs-dossier <entity> — Decision-grade entity research with mandatory hypothesis-testing. 6-Q grill-me intake (Q4 hypothesis MANDATORY) → ≥30% disconfirming search budget → 9-section .docx with verdict (SUPPORTED/PARTIALLY/DISPROVEN/INCONCLUSIVE) + 3-5 finding-tied conversation hooks."
 ---
 
-# /cs:dossier — Decision-Grade Entity Research
+# /cs-dossier — Decision-Grade Entity Research
 
-**Command:** `/cs:dossier <entity>`
+**Command:** `/cs-dossier <entity>`
 
 The `cs-dossier` persona produces a hypothesis-tested research dossier on a specific company, person, nonprofit, or government org — **NOT** a generic profile.
 
@@ -73,7 +74,7 @@ Example for hypothesis "Microsoft is consolidating AI spend on Foundry":
 | **Disconfirming** | "Microsoft AI vendor diversification" |
 | **Disconfirming** | "Microsoft third-party model partnerships 2026" |
 
-`scripts/disconfirming_evidence_balance.py` enforces the ratio. Halts at <30% and prompts more disconfirming queries.
+`skills/dossier/scripts/disconfirming_evidence_balance.py` enforces the ratio. Halts at <30% and prompts more disconfirming queries.
 
 ## Source Reliability Tiering
 
@@ -85,7 +86,7 @@ Every fact in the DOCX tagged with tier (primary / secondary / tertiary):
 | **Secondary** | Mainstream news (NYT, WSJ, Reuters), trade press (TechCrunch, The Information) |
 | **Tertiary** | Blogs, forums (Reddit, HN), Glassdoor, social media |
 
-`scripts/source_tier_classifier.py` does this from URL.
+`skills/dossier/scripts/source_tier_classifier.py` does this from URL.
 
 ## Discipline (Research-Pack Convention)
 
@@ -131,9 +132,9 @@ Every fact in the DOCX tagged with tier (primary / secondary / tertiary):
 
 - Agent: [`cs-dossier`](../agents/cs-dossier.md)
 - Skill: [`dossier`](../skills/dossier/SKILL.md)
-- Source spec: [`megaprompts/12-dossier-megaprompt.md`](../../../megaprompts/12-dossier-megaprompt.md)
-- Siblings: `/cs:litreview`, `/cs:grants`, `/cs:pulse`
-- Future: `/cs:patent`, `/cs:syllabus`
+- Source spec: `megaprompts/12-dossier-megaprompt.md` (maintainer-local draft spec — gitignored, not in the public repo)
+- Siblings: `/cs-litreview`, `/cs-grants`, `/cs-pulse`
+- Future: `/cs-patent`, `/cs-syllabus`
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: aeo
-description: "Answer Engine Optimization (AEO) skill — optimize content to be cited by AI language models (ChatGPT, Perplexity, Claude, Gemini, Mistral) as authoritative sources. Distinct from SEO — AEO optimizes for citation in LLM-generated responses, not search rankings. Use when planning content for AI-first search audiences, auditing existing content for E-E-A-T signals, tracking which pages get cited by which LLMs, or building a citation-friendly content strategy. Triggers — 'AEO audit', 'optimize for ChatGPT', 'get cited by Perplexity', 'LLM citation strategy', 'answer engine optimization', 'content for AI search', 'E-E-A-T audit'. Output is a markdown audit report (default) or JSON for pipeline integration. Stdlib-only Python tools."
+description: "Use when content should be cited by ChatGPT, Perplexity, Claude or Gemini (answer engine optimization), before rewriting it. Scores E-E-A-T and structure with aeo_audit.py, rewrites with aeo_optimizer.py and logs citations with citation_tracker.py."
 ---
 
 # Answer Engine Optimization (AEO)
@@ -72,9 +72,21 @@ The tracker (`citation_tracker.py`) maintains a local ledger of citations:
 
 Stores in `~/.aeo-data/citations.json` (local, no telemetry).
 
+## References
+
+- `references/aeo_eeat_canon.md` — E-E-A-T methodology, industry thresholds, anti-patterns
+- `references/llm_citation_patterns.md` — per-LLM citation selection heuristics (Perplexity, ChatGPT, Claude, Gemini, Mistral)
+- `references/aeo_vs_seo.md` — when to invest in AEO vs SEO vs both
+- `references/bot_access_and_monitoring.md` — AI crawler robots.txt matrix (the prerequisite check: a blocked bot zeroes that platform), Google Search Console AI Overviews monitoring, manual testing protocols, citation-drop diagnostic (merged from the former `ai-seo` skill)
+- `references/extractable_content_patterns.md` — 7 copy-ready block templates (definition, steps, table, FAQ, attributed stat, expert quote, summary box) that answer engines reliably extract (merged from the former `ai-seo` skill)
+
 ## Workflow
 
 ```
+0. Pre-flight: bot access
+   Check robots.txt against the crawler matrix in references/bot_access_and_monitoring.md
+   → a blocked GPTBot/PerplexityBot/ClaudeBot/Google-Extended is the first fix, always
+
 1. Audit existing content
    $ python3 scripts/aeo_audit.py --url https://example.com/blog/post
    → markdown report with composite score + 4-dimension breakdown

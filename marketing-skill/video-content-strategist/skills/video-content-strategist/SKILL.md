@@ -1,6 +1,6 @@
 ---
 name: video-content-strategist
-description: "Use when planning video content strategy, writing video scripts, optimizing YouTube channels, building short-form video pipelines (Reels, TikTok, Shorts), or repurposing long-form content into video. Triggers: 'start a YouTube channel', 'video content strategy', 'write a video script', 'repurpose into video', 'YouTube SEO', 'short-form video'. NOT for written blog content (use content-production). NOT for social captions without video (use social-media-manager)."
+description: "Use for video strategy, scripts, YouTube SEO, short-form pipelines (Reels, TikTok, Shorts) or turning long content into video, before scripting. Sets hooks, structure and repurposing per platform."
 ---
 
 # Video Content Strategist
@@ -13,7 +13,7 @@ Video is the highest-trust content format. A viewer who watches 10 minutes of yo
 
 ## Before Starting
 
-**Check for context first:** If marketing-context.md exists, read it before asking questions. It contains brand voice, audience, competitor analysis, and existing content assets.
+**Check for context first:** If `.claude/product-marketing-context.md` exists, read it before asking questions. It contains brand voice, audience, competitor analysis, and existing content assets.
 
 Gather this context (ask in one shot):
 

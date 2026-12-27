@@ -39,22 +39,22 @@ npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill --agent
 
 ```bash
 # Content Creator
-npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/content-creator
+npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/skills/content-creator
 
 # Demand Generation & Acquisition
-npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/marketing-demand-acquisition
+npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/skills/marketing-demand-acquisition
 
 # Product Marketing Strategy
-npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/marketing-strategy-pmm
+npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/skills/marketing-strategy-pmm
 
 # App Store Optimization
-npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/app-store-optimization
+npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/skills/app-store-optimization
 
 # Social Media Analyzer
-npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/social-media-analyzer
+npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/skills/social-media-analyzer
 
 # Campaign Analytics
-npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/campaign-analytics
+npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/skills/campaign-analytics
 ```
 
 **Supported Agents:** Claude Code, Cursor, VS Code, Copilot, Goose, Amp, Codex
@@ -62,6 +62,12 @@ npx ai-agent-skills install alirezarezvani/claude-skills/marketing-skill/campaig
 **Complete Installation Guide:** See [../INSTALLATION.md](../INSTALLATION.md) for detailed instructions, troubleshooting, and manual installation.
 
 ---
+
+## Skill hints (UserPromptSubmit hook)
+
+Some skills in this plugin rarely load on their own: in our trigger evals the model answered prompts squarely in their scope without opening them. The plugin ships a small hook, `hooks/skill_router.py`, that reads each prompt and, when it clearly matches one of these skills, adds one line telling Claude which skill fits: `marketing-skills:content-humanizer`, `marketing-skills:copy-editing`, `marketing-skills:marketing-psychology`.
+
+It is quiet by design. It prints nothing on prompts that don't match, suggests at most one skill per prompt and each skill at most once per session, skips prompts that start with `/`, never blocks a prompt and makes no network or model calls. The patterns live in `hooks/skill_routes.json`. Turn it off with `SKILL_ROUTER=0` (all plugins) or `SKILL_ROUTER_MARKETING_SKILLS=0` (this plugin only).
 
 ## 🎯 Overview
 
@@ -90,7 +96,7 @@ This marketing skills collection provides comprehensive marketing capabilities f
 ## 📦 Skills Catalog
 
 ### 1. Content Creator
-**Package:** `content-creator.zip` | **Status:** ✅ Production Ready | **Version:** 1.0
+**Folder:** `skills/content-production/` | **Status:** ⚠️ Deprecated as standalone — use content-production | **Version:** 1.0
 
 **Purpose:** Transform content creation with professional-grade brand voice analysis, SEO optimization, and platform-specific best practices.
 
@@ -132,7 +138,7 @@ This marketing skills collection provides comprehensive marketing capabilities f
 ---
 
 ### 2. Marketing Demand & Acquisition
-**Package:** `marketing-demand-acquisition.zip` | **Status:** ✅ Production Ready | **Version:** 1.0
+**Folder:** `skills/marketing-demand-acquisition/` | **Status:** ✅ Production Ready | **Version:** 1.1
 
 **Purpose:** Expert demand generation, paid media, SEO, and partnerships for Series A+ startups scaling internationally.
 
@@ -185,7 +191,7 @@ This marketing skills collection provides comprehensive marketing capabilities f
 ---
 
 ### 3. Marketing Strategy & Product Marketing
-**Package:** `marketing-strategy-pmm.zip` | **Status:** ✅ Production Ready | **Version:** 1.0
+**Folder:** `skills/marketing-strategy-pmm/` | **Status:** ✅ Production Ready | **Version:** 1.0
 
 **Purpose:** Product marketing, positioning, GTM strategy, and competitive intelligence for product launches and market expansion.
 

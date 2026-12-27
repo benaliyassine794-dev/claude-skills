@@ -1,6 +1,6 @@
 ---
 name: "database-schema-designer"
-description: "Use when the user asks to create ERD diagrams, normalize database schemas, design table relationships, or plan schema migrations."
+description: "Use when asked for an ERD, table relationships, normalization or a schema migration plan. Produces the ERD and normalized DDL with migration steps."
 ---
 
 # Database Schema Designer
@@ -151,7 +151,7 @@ async function seed() {
     id: createId(),
     organizationId: org.id,
     ownerId: adminUser.id,
-    name: "fakercompanycatchphrase"
+    name: faker.company.catchPhrase(),
     description: faker.lorem.paragraph(),
     status: 'active' as const,
   }))
@@ -185,7 +185,7 @@ seed().catch(console.error).finally(() => process.exit(0))
 
 ## ERD Generation (Mermaid)
 
-```
+```mermaid
 erDiagram
     Organization ||--o{ OrganizationMember : has
     Organization ||--o{ Project : owns

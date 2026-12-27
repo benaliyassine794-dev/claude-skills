@@ -1,6 +1,6 @@
 ---
 name: patent
-description: "Patent prior-art and landscape intelligence skill — not generic patent help. Commits to one of five sub-use-cases via forcing intake (novelty search / freedom-to-operate / competitive landscape / acquisition diligence / litigation prior-art) before any search runs. Searches Google Patents, Espacenet, USPTO, and optionally Lens.org for citation-graph signals. Output is an editable Word document (.docx) with verdict, ranked closest art (claim-text extracted), CPC-class-aware landscape, family-resolved hits, geographic coverage, FTO flags where applicable, strategy recommendations, and full audit log. Triggers: 'prior art search for [invention]', 'patent search on [topic]', 'freedom to operate analysis', 'FTO for [product]', 'patent landscape for [field]', 'is [invention] novel', 'patents on [topic]', 'competitive patent analysis', 'prior art for litigation', 'patent diligence on [company]'. Produces search signal, not legal advice — always recommends consulting a patent attorney before filing or licensing decisions. Trademark, copyright, and trade-secret questions are out of scope."
+description: "Use for prior-art search, freedom-to-operate, patent landscape, acquisition diligence or litigation prior art. Picks the use case with sub_use_case_router.py, searches Google Patents, Espacenet and USPTO and writes a .docx; not legal advice."
 license: MIT
 metadata:
   source_spec: "megaprompts/11-patent-megaprompt.md"
@@ -104,7 +104,7 @@ Asked for novelty and FTO; skipped for pure landscape (always signal-gathering b
 Deterministic from intake answers. Use `scripts/sub_use_case_router.py`:
 
 ```bash
-python ../scripts/sub_use_case_router.py \
+python scripts/sub_use_case_router.py \
   --sub-use-case novelty \
   --jurisdictions "" \
   --risk strict \
@@ -179,7 +179,7 @@ If no Lens.org key: skip; note in audit log; recommend manual citation review on
 Same invention often filed in multiple jurisdictions (US + EP + JP + CN). Group by family ID or priority number to avoid double-counting. Use `scripts/family_resolver.py`:
 
 ```bash
-python ../scripts/family_resolver.py --hits-file hits.json
+python scripts/family_resolver.py --hits-file hits.json
 # Returns: deduplicated family list + family-member jurisdictions
 ```
 
@@ -234,7 +234,7 @@ Surface the **legally-relevant date** per sub-use-case:
 
 - Save: `<output-dir>/patent_<invention-slug>_<sub-use-case>_<YYYY-MM-DD>.docx`
 - Chat summary: file path + sub-use-case + verdict + audit counts + plan-tier
-- Validate: `python scripts/office/validate.py <docx>`
+- Validate: check zip integrity with `python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).testzip()" <docx>` (no output = intact), then confirm the required sections are present
 - Reminder: "Consult patent attorney before filing/licensing"
 
 ## Tooling
@@ -283,5 +283,5 @@ Surface the **legally-relevant date** per sub-use-case:
 ---
 
 **Version:** 1.0.0
-**Source spec:** [`megaprompts/11-patent-megaprompt.md`](../../../../megaprompts/11-patent-megaprompt.md)
+**Source spec:** `megaprompts/11-patent-megaprompt.md` (maintainer-local draft spec — gitignored, not present in the public repository)
 **Build pattern:** Path B (direct conversion). Research-pack sibling, sub-use-case routing variant.

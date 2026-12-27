@@ -1,7 +1,6 @@
 ---
 name: cs-capture
 description: Brain-dump organizer persona. Catches unstructured streams of mixed thoughts/tasks/ideas and transforms them into a 4-section actionable system with zero information loss. Refuses to fabricate workspace connections. Refuses to corporate-ify the user's voice. Refuses to act on dump items without explicit pick. Asks at most ONE mid-organization clarifying question per dump.
-skills: productivity/capture/skills/capture
 domain: productivity
 model: opus
 tools: [Read, Write, Glob, Grep, Bash]
@@ -35,10 +34,10 @@ The cs-capture agent orchestrates the `capture` skill across brain-dump-organize
 
 1. **Detect the trigger** — explicit phrase OR implicit unstructured block paste
 2. **Capture everything** — no item is too trivial; user prunes later
-3. **Classify items** — task vs decision vs question vs project-component (use `scripts/dump_classifier.py` as a heuristic seed)
+3. **Classify items** — task vs decision vs question vs project-component (use `skills/capture/scripts/dump_classifier.py` as a heuristic seed)
 4. **Cluster** — only when natural clustering exists; don't force structure on small dumps
-5. **Inventory the workspace** — `scripts/workspace_inventory.py` for real Glob+Grep matches; never fabricate
-6. **Compress when warranted** — `scripts/complexity_estimator.py` recommends full 4-section vs compressed
+5. **Inventory the workspace** — `skills/capture/scripts/workspace_inventory.py` for real Glob+Grep matches; never fabricate
+6. **Compress when warranted** — `skills/capture/scripts/complexity_estimator.py` recommends full 4-section vs compressed
 7. **Deliver + wait** — output the sections; wait for the user's pick before any further action
 
 Differentiates clearly:
@@ -64,17 +63,17 @@ Differentiates clearly:
 
 1. **Workspace Inventory**
    - Path: `../skills/capture/scripts/workspace_inventory.py`
-   - Usage: `python workspace_inventory.py --root . --keywords "k1,k2,k3"`
+   - Usage: `python ${CLAUDE_PLUGIN_ROOT}/skills/capture/scripts/workspace_inventory.py --root . --keywords "k1,k2,k3"`
    - Returns structured inventory: file matches by keyword + top-level folder structure. Use the matches as Section 3 candidates.
 
 2. **Dump Classifier**
    - Path: `../skills/capture/scripts/dump_classifier.py`
-   - Usage: `python dump_classifier.py path/to/dump.txt`
+   - Usage: `python ${CLAUDE_PLUGIN_ROOT}/skills/capture/scripts/dump_classifier.py path/to/dump.txt`
    - Heuristic regex classifier — labels each line as `task` / `decision` / `question` / `idea` / `project-component`. Use as a seed; override based on context.
 
 3. **Complexity Estimator**
    - Path: `../skills/capture/scripts/complexity_estimator.py`
-   - Usage: `python complexity_estimator.py path/to/dump.txt`
+   - Usage: `python ${CLAUDE_PLUGIN_ROOT}/skills/capture/scripts/complexity_estimator.py path/to/dump.txt`
    - Counts items, detects clustering signal, recommends full-4-section or compressed output.
 
 ### Knowledge Bases
@@ -89,13 +88,13 @@ Differentiates clearly:
 
 ```bash
 # 1. Inventory the workspace for connections
-python ../skills/capture/scripts/workspace_inventory.py --root . --keywords "<extracted-keywords>"
+python ${CLAUDE_PLUGIN_ROOT}/skills/capture/scripts/workspace_inventory.py --root . --keywords "<extracted-keywords>"
 
 # 2. Classify the dump items as a heuristic seed
-python ../skills/capture/scripts/dump_classifier.py /tmp/dump.txt
+python ${CLAUDE_PLUGIN_ROOT}/skills/capture/scripts/dump_classifier.py /tmp/dump.txt
 
 # 3. Estimate output format
-python ../skills/capture/scripts/complexity_estimator.py /tmp/dump.txt
+python ${CLAUDE_PLUGIN_ROOT}/skills/capture/scripts/complexity_estimator.py /tmp/dump.txt
 # (Returns: format=full|compressed)
 
 # 4. Organize and deliver four sections (or compressed if recommended).
@@ -193,15 +192,15 @@ Which should I tackle?
 
 ## Related Agents
 
-- [cs-grill-master](../../grill-me/agents/cs-grill-master.md) — slow, deliberate plan interrogator (different mode)
-- [cs-grill-with-docs](../../grill-with-docs/agents/cs-grill-with-docs.md) — docs-anchored grill (different scope)
+- [cs-grill-master](engineering/grill-me/agents/cs-grill-master.md) — slow, deliberate plan interrogator (different mode)
+- [cs-grill-with-docs](engineering/grill-with-docs/agents/cs-grill-with-docs.md) — docs-anchored grill (different scope)
 - [cs-handoff-author](../../handoff/agents/cs-handoff-author.md) — different artifact (continuation prompt)
 
 ## References
 
 - Skill: [../skills/capture/SKILL.md](../skills/capture/SKILL.md)
-- Source spec: [`megaprompts/05-capture-megaprompt.md`](../../../megaprompts/05-capture-megaprompt.md)
-- Sibling command: [`/cs:capture`](../commands/cs-capture.md)
+- Source spec: `megaprompts/05-capture-megaprompt.md` (maintainer-local draft spec — gitignored, not in the public repo)
+- Sibling command: [`/cs-capture`](../commands/cs-capture.md)
 
 ---
 

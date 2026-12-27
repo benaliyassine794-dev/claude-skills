@@ -1,11 +1,11 @@
 ---
 title: "Cursor Agent Skills & Rules Guide (2026)"
-description: "Install and use 192 agent skills with Cursor IDE. Engineering, marketing, and product plugins for Cursor's AI coding agent."
+description: "Install and use {{ count.skills }} agent skills with Cursor IDE. Engineering, marketing, and product plugins for Cursor's AI coding agent."
 ---
 
 # Cursor Agent Skills Guide
 
-Use 192 production-ready agent skills with Cursor IDE. Every skill converts to Cursor's rules format and installs via the `.cursor/skills/` directory.
+Use {{ count.skills }} production-ready agent skills with Cursor IDE. Every skill converts to Cursor's rules format and installs via the `.cursor/skills/` directory.
 
 ---
 
@@ -54,9 +54,6 @@ Cursor's multi-model subagent system works well with skills:
 ```
 # In Cursor's Composer, reference a skill:
 @skill frontend-design Build a dashboard with charts and data tables
-
-# Or use slash commands from the skill:
-/design:component Create a pricing card with toggle for monthly/annual
 ```
 
 ### Project Rules
@@ -72,7 +69,7 @@ cat .cursor/skills/frontend-design/SKILL.md >> .cursorrules
 
 ## Full Catalog
 
-All 192 skills across 9 domains. See the [full README](https://github.com/alirezarezvani/claude-skills) for the complete list.
+All {{ count.skills }} skills across {{ count.domains }} domains. See the [full README](https://github.com/alirezarezvani/claude-skills) for the complete list.
 
 **Also works with:** Claude Code · OpenAI Codex · Gemini CLI · OpenClaw · Aider · Windsurf · Kilo Code · OpenCode · Augment · Antigravity
 

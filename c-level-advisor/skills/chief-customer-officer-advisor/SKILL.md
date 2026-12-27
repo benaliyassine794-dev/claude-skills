@@ -1,6 +1,6 @@
 ---
 name: "chief-customer-officer-advisor"
-description: "Chief Customer Officer advisory for startups: retention decomposition (gross retention vs NRR honesty, churn root-cause taxonomy), customer segmentation strategy (differential investment across tiers + ICP fit scoring), CS team coverage model (pooled vs named CSM thresholds + ratio math), and CS team org evolution (CS vs Support vs AM distinctions). Use when designing retention strategy, segmenting customers for differential investment, sizing CS team, or sequencing CS hires. Strategic only — does not duplicate engineering/business-growth tactical skills."
+description: "Use for retention strategy, customer segmentation or CS team sizing decisions (GRR vs NRR, churn causes, pooled vs named CSMs). Runs retention_decomposition_analyzer.py, customer_segmentation_designer.py and cs_coverage_calculator.py."
 license: MIT
 metadata:
   version: 1.0.0
@@ -189,12 +189,12 @@ python scripts/cs_coverage_calculator.py book.json
 
 ## Adjacent Skills
 
-- `../cro-advisor/` — Revenue math, NRR, expansion comp (CCO owns customer experience; CRO owns revenue math; clean split)
-- `../cpo-advisor/` — Product strategy, JTBD (CCO surfaces product gaps; CPO decides roadmap)
-- `../cmo-advisor/` — Customer marketing, advocacy, references
-- `../cfo-advisor/` — CS team cost, retention-impact-on-revenue math
-- `../chro-advisor/` — CS team hiring + leveling
-- `../../../business-growth/` — Tactical CS execution: health scores, CRM workflows, onboarding tooling
+- `c-level-advisor/skills/cro-advisor/` — Revenue math, NRR, expansion comp (CCO owns customer experience; CRO owns revenue math; clean split)
+- `c-level-advisor/skills/cpo-advisor/` — Product strategy, JTBD (CCO surfaces product gaps; CPO decides roadmap)
+- `c-level-advisor/skills/cmo-advisor/` — Customer marketing, advocacy, references
+- `c-level-advisor/skills/cfo-advisor/` — CS team cost, retention-impact-on-revenue math
+- `c-level-advisor/skills/chro-advisor/` — CS team hiring + leveling
+- `business-growth/` — Tactical CS execution: health scores, CRM workflows, onboarding tooling
 
 ## References
 

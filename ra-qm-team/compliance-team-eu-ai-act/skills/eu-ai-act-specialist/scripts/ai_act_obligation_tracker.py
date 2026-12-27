@@ -6,8 +6,15 @@ importer, distributor, authorized representative) and AI system tier(s), produce
 a deadline-sorted obligation matrix tied to the Act's phased application:
   - 2 Feb 2025: Article 5 prohibitions + Article 4 AI literacy
   - 2 Aug 2025: GPAI Articles 51-55 + governance + penalties
-  - 2 Aug 2026: Title III high-risk obligations
-  - 2 Aug 2027: Annex I sectoral high-risk obligations
+  - 2 Aug 2026: Article 50 transparency obligations
+  - 2 Dec 2026: new Article 5(1)(ba)/(bb) prohibitions (non-consensual intimate
+    imagery, CSAM) + Article 50(2) marking for generative systems placed on the
+    market before 2 Aug 2026 (Article 111(4) grace)
+  - 2 Dec 2027: Annex III stand-alone high-risk obligations
+  - 2 Aug 2028: Annex I sectoral (product-embedded) high-risk obligations
+
+High-risk dates follow Regulation (EU) 2026/1744 (the AI Omnibus, OJ 24 Jul
+2026, in force 27 Jul 2026), which deferred them from 2 Aug 2026 / 2027.
 
 Deterministic logic referencing Articles 16, 22, 23, 24, 25, 26, 27, 50,
 51-55, 72, 73 + phasing per Article 113.
@@ -22,7 +29,9 @@ Input schema (JSON):
     {"role": "deployer", "systems_tier": "limited_risk"}
   ],
   "deploys_gpai": true,
-  "gpai_systemic_risk": false
+  "gpai_systemic_risk": false,
+  "provides_generative_ai": true,     # optional: generates synthetic content (Art 50(2))
+  "generative_on_market_before_2026_08_02": false
 }
 
 Usage:
@@ -47,17 +56,22 @@ SAMPLE: Dict[str, Any] = {
     ],
     "deploys_gpai": True,
     "gpai_systemic_risk": False,
+    "provides_generative_ai": True,
+    "generative_on_market_before_2026_08_02": True,
 }
 
 
-# Phasing reference (per Article 113)
+# Phasing reference (Article 113 as amended by Regulation (EU) 2026/1744)
 PHASE_DATES = {
     "article_5_prohibitions": "2025-02-02",
     "article_4_ai_literacy": "2025-02-02",
     "gpai_articles_51_55": "2025-08-02",
     "governance_penalties": "2025-08-02",
-    "title_iii_high_risk_general": "2026-08-02",
-    "title_iii_annex_i_sectoral": "2027-08-02",
+    "article_50_transparency": "2026-08-02",
+    "article_5_new_prohibitions": "2026-12-02",
+    "article_50_2_legacy_grace": "2026-12-02",
+    "title_iii_high_risk_general": "2027-12-02",
+    "title_iii_annex_i_sectoral": "2028-08-02",
 }
 
 
@@ -97,8 +111,8 @@ DEPLOYER_PUBLIC_SECTOR = [
 ]
 
 DEPLOYER_LIMITED_RISK = [
-    ("Article 50(1) — Inform natural persons they are interacting with an AI system", "governance_penalties"),
-    ("Article 50(4) — Disclose deepfakes (image, audio, video) as AI-generated; mark machine-readable", "governance_penalties"),
+    ("Article 50(1) — Inform natural persons they are interacting with an AI system", "article_50_transparency"),
+    ("Article 50(4) — Disclose deepfakes (image, audio, video) as AI-generated; mark machine-readable", "article_50_transparency"),
 ]
 
 IMPORTER = [
@@ -130,8 +144,17 @@ GPAI_SYSTEMIC_RISK = [
 ]
 
 UNIVERSAL = [
-    ("Article 4 — Ensure AI literacy of staff dealing with AI systems", "article_4_ai_literacy"),
+    ("Article 4 — Take measures to support AI literacy of staff (as replaced by 2026/1744; no guaranteed level)", "article_4_ai_literacy"),
     ("Article 5 — No prohibited AI practices", "article_5_prohibitions"),
+    ("Article 5(1)(ba)/(bb) — No AI generating non-consensual intimate imagery of an identifiable person or CSAM (added by 2026/1744)", "article_5_new_prohibitions"),
+]
+
+PROVIDER_GENERATIVE_NEW = [
+    ("Article 50(2) — Mark synthetic audio/image/video/text output in a machine-readable, detectable format", "article_50_transparency"),
+]
+
+PROVIDER_GENERATIVE_LEGACY = [
+    ("Article 50(2) via Article 111(4) — Systems placed on the market before 2 Aug 2026: machine-readable marking of synthetic output", "article_50_2_legacy_grace"),
 ]
 
 
@@ -176,6 +199,12 @@ def gather_obligations(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
         obligations += _make_obs(GPAI_ALL, "GPAI provider")
         if payload.get("gpai_systemic_risk"):
             obligations += _make_obs(GPAI_SYSTEMIC_RISK, "GPAI systemic risk")
+
+    if payload.get("provides_generative_ai"):
+        if payload.get("generative_on_market_before_2026_08_02"):
+            obligations += _make_obs(PROVIDER_GENERATIVE_LEGACY, "generative provider")
+        else:
+            obligations += _make_obs(PROVIDER_GENERATIVE_NEW, "generative provider")
 
     obligations.sort(key=lambda x: (x["deadline_date"], x["role"]))
     return obligations
@@ -228,11 +257,13 @@ def render_text(r: Dict[str, Any], source: str) -> str:
         lines.append(f"     [{o['role']:25s}] {o['obligation']}")
     lines.append("")
     lines.append("-" * 72)
-    lines.append("PHASING (Article 113):")
+    lines.append("PHASING (Article 113, as amended by Regulation (EU) 2026/1744):")
     lines.append("  2025-02-02: Article 5 prohibitions + Article 4 AI literacy")
     lines.append("  2025-08-02: GPAI (Art. 51-55) + governance + penalties")
-    lines.append("  2026-08-02: Title III high-risk (general)")
-    lines.append("  2027-08-02: Annex I sectoral high-risk")
+    lines.append("  2026-08-02: Article 50 transparency")
+    lines.append("  2026-12-02: new Art. 5(1)(ba)/(bb) prohibitions; Art. 50(2) grace ends for legacy generative systems")
+    lines.append("  2027-12-02: Annex III stand-alone high-risk")
+    lines.append("  2028-08-02: Annex I sectoral (product-embedded) high-risk")
     return "\n".join(lines)
 
 

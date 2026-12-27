@@ -18,11 +18,17 @@ Promoting a pattern from memory to rules fundamentally changes how Claude treats
 
 | Command | What it does |
 |---------|-------------|
-| `/si:review` | Analyze auto-memory — find promotion candidates, stale entries, health metrics |
+| `/si:memory-review` | Analyze auto-memory — find promotion candidates, stale entries, health metrics |
 | `/si:promote` | Graduate a pattern from MEMORY.md → CLAUDE.md or `.claude/rules/` |
 | `/si:extract` | Turn a recurring pattern into a standalone reusable skill |
-| `/si:status` | Memory health dashboard — line counts, capacity, recommendations |
+| `/si:memory-status` | Memory health dashboard — line counts, capacity, recommendations |
 | `/si:remember` | Explicitly save important knowledge to auto-memory |
+
+## Skill hints (UserPromptSubmit hook)
+
+Some skills in this plugin rarely load on their own: in our trigger evals the model answered prompts squarely in their scope without opening them. The plugin ships a small hook, `hooks/skill_router.py`, that reads each prompt and, when it clearly matches one of these skills, adds one line telling Claude which skill fits: `si:remember`.
+
+It is quiet by design. It prints nothing on prompts that don't match, suggests at most one skill per prompt and each skill at most once per session, skips prompts that start with `/`, never blocks a prompt and makes no network or model calls. The patterns live in `hooks/skill_routes.json`. Turn it off with `SKILL_ROUTER=0` (all plugins) or `SKILL_ROUTER_SI=0` (this plugin only).
 
 ## Install
 
@@ -47,7 +53,7 @@ clawhub install self-improving-agent
 ```
 Claude discovers pattern → auto-memory (MEMORY.md)
          ↓
-Pattern recurs 2-3x → /si:review flags it
+Pattern recurs 2-3x → /si:memory-review flags it
          ↓
 You approve → /si:promote graduates it to CLAUDE.md
          ↓

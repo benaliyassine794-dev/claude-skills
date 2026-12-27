@@ -70,8 +70,8 @@ Hard outputs:
 
 ## Onboarding-first + autoresearch handoff
 
-- **Onboarding-first.** When a user starts a fresh research workstream, point them at the relevant sub-skill's `scripts/onboard.py` before running its tools. Each skill has its own question set; answers persist to `~/.config/research-ops/<skill>.json` (or `./.research-ops/<skill>.json`) and pre-configure every tool. Treat customization as mandatory discipline — flag it when it's been skipped.
-- **Autoresearch is opt-in and isolated.** Each sub-skill ships its own `scripts/ar_evaluator.py` bridging to `engineering/autoresearch-agent`. Invoke an autoresearch loop ONLY when the user explicitly asks to optimize / improve / run a loop. The connection is per-skill (no shared coupling): the loop edits the skill's input file; the evaluator is locked ground truth (never edited). Metrics: clinical `feasibility_composite` (↑), finance `runway_months` (↑), market `tam_divergence` (↓), product `validated_insights` (↑).
+- **Onboarding-first.** When a user starts a fresh research workstream, point them at the relevant sub-skill's `skills/<sub-skill>/scripts/onboard.py` before running its tools. Each skill has its own question set; answers persist to `~/.config/research-ops/<skill>.json` (or `./.research-ops/<skill>.json`) and pre-configure every tool. Treat customization as mandatory discipline — flag it when it's been skipped.
+- **Autoresearch is opt-in and isolated.** Each sub-skill ships its own `skills/<sub-skill>/scripts/ar_evaluator.py` bridging to `engineering/autoresearch-agent`. Invoke an autoresearch loop ONLY when the user explicitly asks to optimize / improve / run a loop. The connection is per-skill (no shared coupling): the loop edits the skill's input file; the evaluator is locked ground truth (never edited). Metrics: clinical `feasibility_composite` (↑), finance `runway_months` (↑), market `tam_divergence` (↓), product `validated_insights` (↑).
 
 ## When to escalate
 
@@ -84,11 +84,11 @@ Hard outputs:
 
 ## Available commands
 
-- `/cs:research-ops <inquiry>` — your top-level router
-- `/cs:grill-research-ops <plan>` — Matt-style grilling first
-- `/cs:clinical-research` — direct invocation of clinical-research
-- `/cs:research-finance` — direct invocation of research-finance
-- `/cs:market-research` — direct invocation of market-research
-- `/cs:product-research` — direct invocation of product-research
+- `/cs-research-ops <inquiry>` — your top-level router
+- `/cs-grill-research-ops <plan>` — Matt-style grilling first
+- `/cs-clinical-research` — direct invocation of clinical-research
+- `/cs-research-finance` — direct invocation of research-finance
+- `/cs-market-research` — direct invocation of market-research
+- `/cs-product-research` — direct invocation of product-research
 
-Per-skill onboarding: `python3 skills/<skill>/scripts/onboard.py`. Per-skill autoresearch evaluator: `python3 skills/<skill>/scripts/ar_evaluator.py` (used by `/ar:setup` only on explicit opt-in).
+Per-skill onboarding: `python3 skills/<skill>/scripts/onboard.py`. Per-skill autoresearch evaluator: `python3 skills/<skill>/scripts/ar_evaluator.py` (used by `/autoresearch-agent:setup` only on explicit opt-in).

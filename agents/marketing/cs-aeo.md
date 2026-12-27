@@ -1,7 +1,6 @@
 ---
 name: cs-aeo
 description: Answer Engine Optimization (AEO) specialist agent. Use when content needs to be optimized for citation by AI language models (ChatGPT, Perplexity, Claude, Gemini, Mistral) rather than for traditional search rankings. Orchestrates the aeo skill — runs E-E-A-T audit, generates optimization variants in conservative/balanced/aggressive modes, and maintains a citation tracking ledger. Industry-aware (8 industries with calibrated thresholds). Distinguishes AEO from SEO and refuses to optimize for one channel at the expense of the other. Voice — pragmatic content strategist; respects existing SEO investments; insists on real first-person evidence over fabricated authority signals.
-skills: marketing-skill/skills/aeo
 domain: marketing
 model: opus
 tools: [Read, Write, Bash, WebFetch, WebSearch]
@@ -72,14 +71,14 @@ Differentiates from siblings:
 
 ### Reference docs (each cites 7+ sources)
 
-- `references/aeo_eeat_canon.md` — E-E-A-T methodology for AI citation (8 sources)
-- `references/llm_citation_patterns.md` — How each major LLM chooses sources (8 sources)
-- `references/aeo_vs_seo.md` — The two disciplines, overlap, and strategic choice (8 sources)
+- `marketing-skill/skills/aeo/references/aeo_eeat_canon.md` — E-E-A-T methodology for AI citation (8 sources)
+- `marketing-skill/skills/aeo/references/llm_citation_patterns.md` — How each major LLM chooses sources (8 sources)
+- `marketing-skill/skills/aeo/references/aeo_vs_seo.md` — The two disciplines, overlap, and strategic choice (8 sources)
 
 ## Related Agents
 
-- [cs-content-creator](../../agents/cs-content-creator.md) — marketing-domain content writer
-- [cs-seo-audit](../../agents/cs-seo-audit.md) — companion SEO audit (often run together)
+- [cs-content-creator](cs-content-creator.md) — marketing-domain content writer
+- [seo-audit skill](../../marketing-skill/skills/seo-audit/SKILL.md) — companion SEO audit (often run together)
 - DIFFERENT use case: `engineering/autoresearch-agent` (Karpathy's file-optimization loop — orthogonal)
 
 ---

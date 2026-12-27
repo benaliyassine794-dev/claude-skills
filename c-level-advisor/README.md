@@ -36,10 +36,10 @@ npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor --agent
 
 ```bash
 # CEO Advisor
-npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor/ceo-advisor
+npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor/skills/ceo-advisor
 
 # CTO Advisor
-npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor/cto-advisor
+npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor/skills/cto-advisor
 ```
 
 **Supported Agents:** Claude Code, Cursor, VS Code, Copilot, Goose, Amp, Codex
@@ -47,6 +47,12 @@ npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor/cto-adv
 **Complete Installation Guide:** See [../INSTALLATION.md](../INSTALLATION.md) for detailed instructions, troubleshooting, and manual installation.
 
 ---
+
+## Skill hints (UserPromptSubmit hook)
+
+Some skills in this plugin rarely load on their own: in our trigger evals the model answered prompts squarely in their scope without opening them. The plugin ships a small hook, `hooks/skill_router.py`, that reads each prompt and, when it clearly matches one of these skills, adds one line telling Claude which skill fits: `c-level-skills:cto-advisor`.
+
+It is quiet by design. It prints nothing on prompts that don't match, suggests at most one skill per prompt and each skill at most once per session, skips prompts that start with `/`, never blocks a prompt and makes no network or model calls. The patterns live in `hooks/skill_routes.json`. Turn it off with `SKILL_ROUTER=0` (all plugins) or `SKILL_ROUTER_C_LEVEL_SKILLS=0` (this plugin only).
 
 ## 🎯 Overview
 
@@ -104,7 +110,7 @@ This C-Level advisory skills collection provides executive leadership guidance f
 - Building organizational culture
 - Managing stakeholder relationships
 
-**Learn More:** [ceo-advisor/SKILL.md](ceo-advisor/SKILL.md)
+**Learn More:** [ceo-advisor/SKILL.md](skills/ceo-advisor/SKILL.md)
 
 ---
 
@@ -138,7 +144,7 @@ This C-Level advisory skills collection provides executive leadership guidance f
 - Making architecture decisions
 - Measuring engineering performance
 
-**Learn More:** [cto-advisor/SKILL.md](cto-advisor/SKILL.md)
+**Learn More:** [cto-advisor/SKILL.md](skills/cto-advisor/SKILL.md)
 
 ---
 
@@ -148,7 +154,7 @@ This C-Level advisory skills collection provides executive leadership guidance f
 
 1. **Install CEO Advisor:**
    ```bash
-   npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor/ceo-advisor
+   npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor/skills/ceo-advisor
    ```
 
 2. **Evaluate Strategic Initiative:**
@@ -170,7 +176,7 @@ This C-Level advisory skills collection provides executive leadership guidance f
 
 1. **Install CTO Advisor:**
    ```bash
-   npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor/cto-advisor
+   npx ai-agent-skills install alirezarezvani/claude-skills/c-level-advisor/skills/cto-advisor
    ```
 
 2. **Analyze Technical Debt:**
