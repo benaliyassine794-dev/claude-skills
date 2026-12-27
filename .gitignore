@@ -91,3 +91,6 @@ docs/commands/
 
 # trigger_gate.py local output
 gate-out/
+
+# Session state written by local hooks
+.anchor/
